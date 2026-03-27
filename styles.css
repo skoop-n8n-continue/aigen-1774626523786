@@ -1,0 +1,143 @@
+:root {
+    --primary: #00b7af;
+    --dark: #10181f;
+    --light: #ffffff;
+    --secondary: #6a7071;
+    --shadow: 0 0 15px rgba(0, 183, 175, 0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--dark);
+    color: var(--light);
+    font-family: 'Montserrat', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://skoop-dev-code-agent.s3.us-east-1.amazonaws.com/n8n-continue%2Faigen-1774626523786%2Fassets%2Fnew_year_bg-1774626620309.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -2;
+    filter: brightness(0.6) blur(2px);
+    transition: background-image 1s ease-in-out;
+}
+
+#overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, transparent 20%, var(--dark) 100%);
+    z-index: -1;
+}
+
+#container {
+    text-align: center;
+    width: 90%;
+    max-width: 1200px;
+    z-index: 10;
+}
+
+#heading {
+    font-size: 1.5rem;
+    letter-spacing: 0.5rem;
+    color: var(--secondary);
+    margin-bottom: 0.5rem;
+}
+
+#year-heading {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 4rem;
+    margin-bottom: 3rem;
+    color: var(--light);
+}
+
+#next-year {
+    color: var(--primary);
+    text-shadow: var(--shadow);
+}
+
+#countdown-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.time-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 150px;
+}
+
+.number {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 6rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--primary);
+    text-shadow: var(--shadow);
+    margin-bottom: 0.5rem;
+}
+
+.label {
+    font-size: 1rem;
+    letter-spacing: 0.2rem;
+    color: var(--secondary);
+}
+
+#message {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 6rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-shadow: 0 0 30px var(--primary);
+    margin-top: 2rem;
+    animation: glow 1.5s infinite alternate;
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary);
+    }
+    to {
+        text-shadow: 0 0 20px var(--primary), 0 0 40px var(--primary), 0 0 60px var(--primary);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    #year-heading { font-size: 2.5rem; }
+    .number { font-size: 4rem; }
+    .time-block { min-width: 100px; }
+    #message { font-size: 3rem; }
+}
+
+@media (max-width: 480px) {
+    #year-heading { font-size: 2rem; }
+    .number { font-size: 3rem; }
+    .time-block { min-width: 80px; }
+    #countdown-wrapper { gap: 1rem; }
+}
